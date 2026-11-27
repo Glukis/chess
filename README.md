@@ -64,39 +64,7 @@ python -m pip install pygame-ce
 
 Перейдите в папку проекта:
 
-```powershell
-cd C:\Users\WORK_PC\Documents\Strata\Workspace\chess
-```
-
-Запуск графического интерфейса:
-
-```powershell
-py -X utf8 gui.py
-```
-
-Также можно запустить программу двойным щелчком по файлу **`Шахматы.pyw`**.
-
-Консольная версия:
-
-```powershell
-py -X utf8 cli.py
-```
-
-Примеры консольного режима:
-
-```powershell
-# партия с выбранным уровнем силы
-py -X utf8 cli.py --level master --time 1000 --side white
-
-# игра из заданной позиции
-py -X utf8 cli.py --fen "4k3/8/8/8/8/8/8/R3K3 w - - 0 1"
-
-# режим расстановки фигур
-py -X utf8 cli.py --setup
-
-# анализ позиции
-py -X utf8 cli.py --analyze --fen "r1bqkbnr/pppppppp/2n5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2"
-```
+Запусти Шахматы.pyw
 
 ## Подключение LLM
 
@@ -107,20 +75,11 @@ py -X utf8 cli.py --analyze --fen "r1bqkbnr/pppppppp/2n5/8/4P3/8/PPPP1PPP/RNBQKB
 
 В окне программы откройте **«Настройка моделей»** и укажите для модели:
 
-- адрес сервера, например `http://127.0.0.1:47831/v1`;
+- адрес сервера, например `http://127.0.0.1:1234/v1`;
 - API-ключ, если сервер его требует;
 - модель из списка сервера.
 
-Для удалённого сервера ключ можно задать через переменную окружения:
 
-```powershell
-$env:CHESS_API_KEY = "ваш_api_ключ"
-py -X utf8 gui.py
-```
-
-Не записывайте настоящие API-ключи в `README.md`, исходный код или настройки, которые будут опубликованы.
-
-Для локального сервера, который не требует авторизации, поле ключа можно оставить пустым.
 
 ## Как работает тестирование модели
 
@@ -232,21 +191,7 @@ py -X utf8 gui.py
 | `Ctrl+V` | вставить FEN из буфера обмена |
 | `Delete` | удалить фигуру в режиме расстановки |
 
-## Проверка проекта
 
-После установки зависимостей можно выполнить тесты:
-
-```powershell
-py -X utf8 test_rules.py
-py -X utf8 test_engine.py
-py -X utf8 test_studies.py
-```
-
-Проверка синтаксиса всех основных файлов:
-
-```powershell
-py -m py_compile gui.py cli.py engine.py graphics.py llm.py rules.py sounds.py studies.py
-```
 
 ## Структура проекта
 
