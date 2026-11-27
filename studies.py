@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """studies.py — локальная база шахматных этюдов: чтение, проверка и выбор.
 
-Откуда данные. Файл `Данные\\этюды.pgn` собран из публичных PGN-файлов награждённых
+Откуда данные. Файл `data\\studies.pgn` собран из публичных PGN-файлов награждённых
 конкурсов этюдов на arves.org (ассоциация ARVES, Нидерланды). Каждый конкурс даёт
 несколько этюдов с авторами, годом, заявленным итогом («1-0» — белые выигрывают,
 «1/2-1/2» — ничья) и полным решением с основными вариантами. Имена авторов и
@@ -11,12 +11,12 @@
   * читает PGN и оставляет только то, что действительно этюд: оба короля, только
     обычные шахматные фигуры, позиция принимает обычный Stockfish, решение играется
     по нашим правилам ход за ходом, итог заявлен;
-  * складывает отобранные этюды в `Данные\\этюды.jsonl` — по строке на этюд;
+  * складывает отобранные этюды в `data\\studies.jsonl` — по строке на этюд;
   * даёт готовые этюды окну: список, фильтр по слову и по типу, разбивка на страницы,
     и сверку сыгранной партии с решением этюда.
 
 Запуск проверки базы:  cd chess-py; py -X utf8 studies.py отчёт
-Собрать базу заново:   py -X utf8 Данные\\собрать-этюды.py
+Собрать базу заново:   py -X utf8 data\\build_studies.py
 """
 
 from __future__ import annotations
@@ -30,13 +30,13 @@ import sys
 import rules
 
 PROJECT_DIR = pathlib.Path(__file__).resolve().parent
-DATA_DIR = PROJECT_DIR / "Данные"
+DATA_DIR = PROJECT_DIR / "data"
 #: исходные PGN конкурсов (одним файлом, с тегами Source — от какой он страницы)
-RAW_PGN_FILE = DATA_DIR / "этюды.pgn"
+RAW_PGN_FILE = DATA_DIR / "studies.pgn"
 #: собранный список этюдов: по одному JSON на строку
-INDEX_FILE = DATA_DIR / "этюды.jsonl"
+INDEX_FILE = DATA_DIR / "studies.jsonl"
 #: ссылки, из которых собран исходник (для перезагрузки)
-SOURCES_FILE = DATA_DIR / "источники.txt"
+SOURCES_FILE = DATA_DIR / "sources.txt"
 SOURCE_NOTE = "arves.org — публичные PGN награждённых конкурсов этюдов (ассоциация ARVES)"
 
 #: сколько полуходов должно быть в решении, чтобы этюд был интересен
@@ -593,7 +593,7 @@ def report(path: pathlib.Path = INDEX_FILE) -> int:
     studies = load_studies(path, refresh=True)
     if not studies:
         print("база этюдов не собрана: нет %s" % path)
-        print("собери её: py -X utf8 Данные\\собрать-этюды.py")
+        print("собери её: py -X utf8 data\\build_studies.py")
         return 1
     wins = sum(1 for study in studies if study.result == "1-0")
     black_wins = sum(1 for study in studies if study.result == "0-1")

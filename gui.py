@@ -21,7 +21,7 @@
 -> draw(). Движок никогда не блокирует окно: поиск асинхронный, результаты
 считываются из очереди в engine.Stockfish.poll().
 
-Запуск:  py chess-py/gui.py   (или двойной клик по Шахматы.pyw)
+Запуск:  py chess-py/gui.py   (или двойной клик по chess.pyw)
 """
 
 from __future__ import annotations
@@ -48,7 +48,7 @@ import sounds
 import studies
 
 PROJECT_DIR = pathlib.Path(__file__).resolve().parent
-SETTINGS_FILE = PROJECT_DIR / "настройки.json"
+SETTINGS_FILE = PROJECT_DIR / "settings.json"
 
 WINDOW_W = 1240
 #: высота окна с запасом под полосы подписей игроков у краёв доски:
@@ -1682,7 +1682,7 @@ class App:
                 return
             except pygame.error:
                 pass
-        fallback = PROJECT_DIR / "Проверки" / "последняя-позиция.txt"
+        fallback = PROJECT_DIR / "logs" / "last-position.txt"
         try:
             fallback.write_text(text, encoding="utf-8")
             self.set_message("буфер недоступен, записано в " + fallback.name, "warn")

@@ -3,7 +3,7 @@
 
 Запуск:
     py -X utf8 test_studies.py
-База (Данные\\этюды.jsonl) не обязательна: без неё проверки базы пропускаются.
+База (data\\studies.jsonl) не обязательна: без неё проверки базы пропускаются.
 """
 from __future__ import annotations
 

@@ -1,17 +1,17 @@
 # -*- coding: utf-8 -*-
-"""Данные\\собрать-этюды.py — собрать локальную базу этюдов из PGN-файлов arves.org.
+"""data\\build_studies.py — собрать локальную базу этюдов из PGN-файлов arves.org.
 
 Что происходит по шагам:
-  1. если есть папка `этюды-сырьё` с отдельными файлами конкурсов — склеить их в один
-     `этюды.pgn`, добавив каждой записи тег Source (из какого файла этюд);
+  1. если есть папка `raw_studies` с отдельными файлами конкурсов — склеить их в один
+     `studies.pgn`, добавив каждой записи тег Source (из какого файла этюд);
   2. пропустить записи через отбор из studies.py: оба короля, обычные фигуры, позиция
      по силам обычному Stockfish, решение играется ход за ходом, итог заявлен;
-  3. записать годные этюды в `этюды.jsonl` и напечатать отчёт.
+  3. записать годные этюды в `studies.jsonl` и напечатать отчёт.
 
 Запуск из папки chess-py:
-  py -X utf8 Данные\\собрать-этюды.py            собрать из папки этюды-сырьё
-  py -X utf8 Данные\\собрать-этюды.py --скачать   сначала скачать файлы по списку источники.txt
-  py -X utf8 Данные\\собрать-этюды.py --слить     склеить сырьё и удалить папку этюды-сырьё
+  py -X utf8 data\\build_studies.py            собрать из папки raw_studies
+  py -X utf8 data\\build_studies.py --скачать   сначала скачать файлы по списку sources.txt
+  py -X utf8 data\\build_studies.py --слить     склеить сырьё и удалить папку raw_studies
 """
 
 from __future__ import annotations
@@ -27,12 +27,12 @@ sys.path.insert(0, str(PROJECT_DIR))
 
 import studies                                            # noqa: E402
 
-RAW_DIR = DATA_DIR / "этюды-сырьё"
+RAW_DIR = DATA_DIR / "raw_studies"
 
 
 def download_raw() -> int:
-    """Скачать файлы конкурсов по списку из источники.txt в папку этюды-сырьё."""
-    urls = [line.strip() for line in (DATA_DIR / "источники.txt").read_text(encoding="utf-8").splitlines()
+    """Скачать файлы конкурсов по списку из sources.txt в папку raw_studies."""
+    urls = [line.strip() for line in (DATA_DIR / "sources.txt").read_text(encoding="utf-8").splitlines()
             if line.strip() and line.strip().startswith("http")]
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     ok, failed = 0, 0
@@ -77,7 +77,7 @@ def merge_raw(*, remove_raw: bool = False) -> int:
         for path in files:
             path.unlink()
         RAW_DIR.rmdir()
-        print("папка этюды-сырьё удалена: исходный список в источники.txt, один файл этюды.pgn собран")
+        print("папка raw_studies удалена: исходный список в sources.txt, один файл studies.pgn собран")
     return 0
 
 

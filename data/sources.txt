@@ -1,5 +1,5 @@
-﻿# Источник: arves.org — публичные PGN награждённых конкурсов этюдов (ассоциация ARVES).
-# Пересобрать базу: py -X utf8 Данные\собрать-этюды.py --скачать --слить
+# Source: arves.org — публичные PGN награждённых конкурсов этюдов (ассоциация ARVES).
+# Пересобрать базу: py -X utf8 data\build_studies.py --скачать --слить
 https://arves.org/arves/images/PGN-Awards/10th_YCCC_2026.pgn
 https://arves.org/arves/images/PGN-Awards/7-Chess-Notes-2023.pgn
 https://arves.org/arves/images/PGN-Awards/7-Chess-Notes-2024.pgn

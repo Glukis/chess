@@ -473,7 +473,7 @@ class StudyBook:
     def complain(self) -> None:
         print(COLOR_WARN + "  база этюдов недоступна: "
               + (self.error or "нет файла " + studies.INDEX_FILE.name) + RESET)
-        print("  собери её: py -X utf8 Данные\\собрать-этюды.py")
+        print("  собери её: py -X utf8 data\\build_studies.py")
 
     def show(self, limit: int = 20) -> None:
         if not self.pool():
