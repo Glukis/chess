@@ -1,0 +1,30 @@
+[Event] "?"
+[Site] "?"
+[Date] "?"
+[Round] "?"
+[White] "Stockfish 19"
+[Black] "модель gpt-6.1-sol-pro"
+[Result] "1-0"
+[FEN] "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+[SetUp] "1"
+
+1. e4 e5 2. Nf3 Nc6
+3. Bc4 d5 $6 4. exd5 Bc5 $2
+5. dxc6 $1 Nf6 6. d4 exd4
+7. cxb7 $6 Qe7+ 8. Ne5 $4
+Qxe5+ $3 9. Be3 $4 Bxb7 $3
+10. f4 Qxe3+ 11. Qe2 Qxe2+
+12. Kxe2 O-O-O 13. Bxf7 d3+ $6
+14. cxd3 Rhe8+ $2 15. Bxe8 Rxe8+
+16. Kd2 Bxg2 17. Re1 Rxe1
+18. Kxe1 $1 Bd4 $6 19. Nc3
+Bxc3+ $2 20. bxc3 $3 Nd5
+21. Kd2 Nxf4 22. Re1 g5
+23. Re5 $5 Ng6 $6 24. Rxg5 $1
+Be4 $2 25. dxe4 $3 Nf4
+26. Ke3 h6 $6 27. Rg8+ $1
+Kb7 28. Kxf4 $1 Kc6 29. Rd8 $1
+Kc5 30. e5 $1 Kc4 31. e6 $1
+Kxc3 32. e7 $1 Kb2 33. e8=Q $1
+Kxa2 34. Rb8 $1 Ka3 35. Qe3+ $1
+Ka2 36. Qxa7# $1 1-0

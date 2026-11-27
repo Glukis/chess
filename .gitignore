@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local credentials and runtime settings
+.env
+настройки-локальные.json
+
+# Generated test logs and raw downloads
+*.log
+Данные/этюды-сырьё/

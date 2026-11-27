@@ -1,0 +1,49 @@
+{
+  "stockfish_path": "",
+  "fairy_path": "",
+  "level": "full",
+  "movetime_ms": 0,
+  "threads": 24,
+  "hash_mb": 4096,
+  "multipv": 3,
+  "theme": "dark",
+  "cell": 72,
+  "role_white": "engine",
+  "role_black": "variant1",
+  "marks": true,
+  "arrows": true,
+  "fullscreen_board": false,
+  "auto_restart": false,
+  "sounds": true,
+  "llm_base_url": "https://openrouter.ai/api/v1",
+  "llm_api_key": "",
+  "llm_profiles": [
+    {
+      "url": "http://127.0.0.1:1234/v1",
+      "key": ""
+    },
+    {
+      "url": "https://openrouter.ai/api/v1",
+      "key": ""
+    },
+    {
+      "url": "https://anymodel.org/v1",
+      "key": ""
+    },
+    {
+      "url": "http://127.0.0.1:47831/v1",
+      "key": ""
+    }
+  ],
+  "llm_model": "inclusionai/lingsante-3.1-air-vl",
+  "llm_server_white": "http://127.0.0.1:1234/v1",
+  "llm_server_black": "http://127.0.0.1:47831/v1",
+  "llm_model_white": "pg/gpt-6-luna",
+  "llm_model_black": "pg/gpt-6-luna",
+  "llm_variant1_url": "https://openrouter.ai/api/v1",
+  "llm_variant1_key": "",
+  "llm_variant1_model": "openai/gpt-6.1-sol-pro",
+  "llm_variant2_url": "http://127.0.0.1:1234/v1",
+  "llm_variant2_key": "",
+  "llm_variant2_model": "qwen3.8-27b-ultra-uncensored-heretic-native-mtp-preserved"
+}

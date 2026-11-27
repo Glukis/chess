@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "C:\Users\WORK_PC\Documents\Strata\Workspace\chess-py\Шахматы.pyw", line 49, in main
+    gui.main()
+    ~~~~~~~~^^
+  File "C:\Users\WORK_PC\Documents\Strata\Workspace\chess-py\gui.py", line 4206, in main
+    return App(load_settings()).run()
+           ~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\WORK_PC\Documents\Strata\Workspace\chess-py\gui.py", line 4183, in run
+    self.update()
+    ~~~~~~~~~~~^^
+  File "C:\Users\WORK_PC\Documents\Strata\Workspace\chess-py\gui.py", line 3591, in update
+    self.maybe_engine_move()
+    ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\WORK_PC\Documents\Strata\Workspace\chess-py\gui.py", line 2448, in maybe_engine_move
+    self.start_model_move()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\WORK_PC\Documents\Strata\Workspace\chess-py\gui.py", line 2215, in start_model_move
+    side = position.side_to_move()
+           ^^^^^^^^
+UnboundLocalError: cannot access local variable 'position' where it is not associated with a value
